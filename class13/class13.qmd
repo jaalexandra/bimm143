@@ -1,10 +1,11 @@
 ---
-title: "Class 14: Pathway Analysis from RNA-Seq Results"
+title: "Class 13: Pathway Analysis from RNA-Seq Results"
 author: "Josephine Alexandra (200322329)"
-format: html
+format: pdf
+toc: true
 ---
 
-## Section 1. Differential Expression Analysis
+# Section 1. Differential Expression Analysis
 
 ```{r}
 library(DESeq2)

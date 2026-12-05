@@ -8,7 +8,7 @@
 
 <meta name="author" content="Josephine Alexandra (200322329)">
 
-<title>Class 14: Pathway Analysis from RNA-Seq Results</title>
+<title>Class 13: Pathway Analysis from RNA-Seq Results</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,15 +80,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#section-1.-differential-expression-analysis" id="toc-section-1.-differential-expression-analysis" class="nav-link active" data-scroll-target="#section-1.-differential-expression-analysis">Section 1. Differential Expression Analysis</a>
+  <ul class="collapse">
+  <li><a href="#running-deseq2" id="toc-running-deseq2" class="nav-link" data-scroll-target="#running-deseq2">Running DESeq2</a></li>
+  <li><a href="#volcano-plot" id="toc-volcano-plot" class="nav-link" data-scroll-target="#volcano-plot">Volcano Plot</a></li>
+  <li><a href="#adding-gene-annotation" id="toc-adding-gene-annotation" class="nav-link" data-scroll-target="#adding-gene-annotation">Adding Gene Annotation</a></li>
+  </ul></li>
+  <li><a href="#section-2.-pathway-analysis" id="toc-section-2.-pathway-analysis" class="nav-link" data-scroll-target="#section-2.-pathway-analysis">Section 2. Pathway Analysis</a></li>
+  <li><a href="#section-3.-gene-ontology-go" id="toc-section-3.-gene-ontology-go" class="nav-link" data-scroll-target="#section-3.-gene-ontology-go">Section 3. Gene Ontology (GO)</a></li>
+  <li><a href="#section-4.-reactome-analysis" id="toc-section-4.-reactome-analysis" class="nav-link" data-scroll-target="#section-4.-reactome-analysis">Section 4. Reactome Analysis</a></li>
+  </ul>
+</nav>
+</div>
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Class 14: Pathway Analysis from RNA-Seq Results</h1>
+<h1 class="title">Class 13: Pathway Analysis from RNA-Seq Results</h1>
 </div>
 
 
@@ -111,8 +127,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="section-1.-differential-expression-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="section-1.-differential-expression-analysis">Section 1. Differential Expression Analysis</h2>
+<section id="section-1.-differential-expression-analysis" class="level1">
+<h1>Section 1. Differential Expression Analysis</h1>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DESeq2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -307,7 +323,6 @@ ENSG00000187583        24        48        65        44        48        64
 ENSG00000187642         4         9        16        14        16        16</code></pre>
 </div>
 </div>
-</section>
 <section id="running-deseq2" class="level2">
 <h2 class="anchored" data-anchor-id="running-deseq2">Running DESeq2</h2>
 <div class="cell">
@@ -514,6 +529,7 @@ ENSG00000237330          NA      RNF223      401934 ring finger protein ..</code
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">=</span> res[<span class="fu">order</span>(res<span class="sc">$</span>pvalue),]</span>
 <span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(res, <span class="at">file=</span><span class="st">"deseq_results.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 </section>
 <section id="section-2.-pathway-analysis" class="level1">
 <h1>Section 2. Pathway Analysis</h1>
