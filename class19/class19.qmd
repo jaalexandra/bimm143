@@ -1,7 +1,8 @@
 ---
 title: "Class 19: Pertussis and the CMI-PB Project"
 author: "Josephine Alexandra (200322329)"
-format: pdf
+format: html
+toc: true
 ---
 
 # 1. Investigating Pertussis Cases by Year

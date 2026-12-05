@@ -80,10 +80,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#investigating-pertussis-cases-by-year" id="toc-investigating-pertussis-cases-by-year" class="nav-link active" data-scroll-target="#investigating-pertussis-cases-by-year">1. Investigating Pertussis Cases by Year</a></li>
+  <li><a href="#a-tale-of-two-vaccines-wp-ap" id="toc-a-tale-of-two-vaccines-wp-ap" class="nav-link" data-scroll-target="#a-tale-of-two-vaccines-wp-ap">2. A Tale of Two Vaccines (wP &amp; aP)</a></li>
+  <li><a href="#exploring-cmi-pb-data" id="toc-exploring-cmi-pb-data" class="nav-link" data-scroll-target="#exploring-cmi-pb-data">3. Exploring CMI-PB Data</a>
+  <ul class="collapse">
+  <li><a href="#the-cmi-pb-api-returns-json-data" id="toc-the-cmi-pb-api-returns-json-data" class="nav-link" data-scroll-target="#the-cmi-pb-api-returns-json-data">The CMI-PB API Returns JSON Data</a></li>
+  <li><a href="#side-note-working-with-dates" id="toc-side-note-working-with-dates" class="nav-link" data-scroll-target="#side-note-working-with-dates">Side-Note: Working with Dates</a></li>
+  <li><a href="#joining-multiple-tables" id="toc-joining-multiple-tables" class="nav-link" data-scroll-target="#joining-multiple-tables">Joining Multiple Tables</a></li>
+  </ul></li>
+  <li><a href="#examine-igg-ab-titer-levels" id="toc-examine-igg-ab-titer-levels" class="nav-link" data-scroll-target="#examine-igg-ab-titer-levels">4. Examine IgG Ab Titer Levels</a></li>
+  <li><a href="#obtaining-cmi-pb-rnaseq-data" id="toc-obtaining-cmi-pb-rnaseq-data" class="nav-link" data-scroll-target="#obtaining-cmi-pb-rnaseq-data">5. Obtaining CMI-PB RNASeq Data</a></li>
+  </ul>
+</nav>
+</div>
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -160,13 +177,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1946</span>, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span> </span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1992</span>, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span> </span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">2005</span>, <span class="at">col =</span> <span class="st">"darkgreen"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span> </span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">x =</span> <span class="dv">1946</span>, <span class="at">y =</span> <span class="dv">260000</span>, <span class="at">label =</span> <span class="st">"wP (1946)"</span>, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>) <span class="sc">+</span>  <span class="fu">geom_text</span>(<span class="at">x =</span> <span class="dv">1992</span>, <span class="at">y =</span> <span class="dv">260000</span>, <span class="at">label =</span> <span class="st">"aP (1992)"</span>, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>) <span class="sc">+</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_text</span>(<span class="at">x =</span> <span class="dv">2005</span>, <span class="at">y =</span> <span class="dv">260000</span>, <span class="at">label =</span> <span class="st">"aP (2005)"</span>, <span class="at">col =</span> <span class="st">"darkgreen"</span>, <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>) <span class="sc">+</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_comma</span>()) <span class="sc">+</span> </span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Pertussis Cases by Year (1922-2025)"</span>, </span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Year"</span>,</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of Cases"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">x =</span> <span class="dv">1946</span>, <span class="at">y =</span> <span class="dv">260000</span>, <span class="at">label =</span> <span class="st">"wP (1946)"</span>, <span class="at">col =</span> <span class="st">"blue"</span>, </span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>) <span class="sc">+</span>  </span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">x =</span> <span class="dv">1992</span>, <span class="at">y =</span> <span class="dv">260000</span>, <span class="at">label =</span> <span class="st">"aP (1992)"</span>, <span class="at">col =</span> <span class="st">"red"</span>, </span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>) <span class="sc">+</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_text</span>(<span class="at">x =</span> <span class="dv">2005</span>, <span class="at">y =</span> <span class="dv">260000</span>, <span class="at">label =</span> <span class="st">"aP (2005)"</span>, <span class="at">col =</span> <span class="st">"darkgreen"</span>, <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>) <span class="sc">+</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_comma</span>()) <span class="sc">+</span> </span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Pertussis Cases by Year (1922-2025)"</span>, </span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Number of Cases"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -466,7 +486,9 @@ mean of x mean of y
  6698  5389 10117 10124 10124 10124 </code></pre>
 </div>
 </div>
-<p>There are 6698 specimens for the IgE isotype, 5389 for IgG, 10117 for IgG1, 10124 for IgG2, 10124 for IgG3, and 10124 for IgG4.</p>
+<blockquote class="blockquote">
+<p><strong>Answer:</strong> There are 6698 specimens for the IgE isotype, 5389 for IgG, 10117 for IgG1, 10124 for IgG2, 10124 for IgG3, and 10124 for IgG4. Running table(abdata$dataset) shows that the most recent dataset (2023_dataset) has fewer rows than the earlier datasets (such as 2020_dataset and 2021_dataset), likely because sample collection and processing and data uploads for the recent dataset were still ongoing or included fewer subjects at the time the data was recorded.</p>
+</blockquote>
 </section>
 </section>
 <section id="examine-igg-ab-titer-levels" class="level1">
