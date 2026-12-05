@@ -1,7 +1,8 @@
 ---
 title: "Class 15: Using AWS Instances"
 author: "Josephine Alexandra (200322329)"
-format: pdf
+format: html
+toc: true
 ---
 
 # 1. Background
