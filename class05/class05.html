@@ -80,10 +80,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#install-the-package-ggplot2" id="toc-install-the-package-ggplot2" class="nav-link active" data-scroll-target="#install-the-package-ggplot2">Install the package ggplot2</a></li>
+  <li><a href="#load-the-package-ggplot2" id="toc-load-the-package-ggplot2" class="nav-link" data-scroll-target="#load-the-package-ggplot2">Load the package ggplot2</a></li>
+  <li><a href="#specify-the-dataset" id="toc-specify-the-dataset" class="nav-link" data-scroll-target="#specify-the-dataset">Specify the dataset</a></li>
+  <li><a href="#specify-aesthetics" id="toc-specify-aesthetics" class="nav-link" data-scroll-target="#specify-aesthetics">Specify aesthetics</a></li>
+  <li><a href="#specify-a-geom-layer" id="toc-specify-a-geom-layer" class="nav-link" data-scroll-target="#specify-a-geom-layer">Specify a geom layer</a></li>
+  <li><a href="#add-a-trend-line" id="toc-add-a-trend-line" class="nav-link" data-scroll-target="#add-a-trend-line">Add a trend line</a></li>
+  <li><a href="#add-labels-and-theme" id="toc-add-labels-and-theme" class="nav-link" data-scroll-target="#add-labels-and-theme">Add labels and theme</a></li>
+  <li><a href="#read-in-our-drug-expression-data" id="toc-read-in-our-drug-expression-data" class="nav-link" data-scroll-target="#read-in-our-drug-expression-data">Read in our drug expression data</a></li>
+  <li><a href="#use-the-nrow-function-to-find-how-many-genes-are-in-this-dataset" id="toc-use-the-nrow-function-to-find-how-many-genes-are-in-this-dataset" class="nav-link" data-scroll-target="#use-the-nrow-function-to-find-how-many-genes-are-in-this-dataset">Use the nrow() function to find how many genes are in this dataset</a></li>
+  <li><a href="#use-the-colnames-function-and-the-ncol-function-to-find-out-what-the-column-names-are-and-how-many-columns-there-are" id="toc-use-the-colnames-function-and-the-ncol-function-to-find-out-what-the-column-names-are-and-how-many-columns-there-are" class="nav-link" data-scroll-target="#use-the-colnames-function-and-the-ncol-function-to-find-out-what-the-column-names-are-and-how-many-columns-there-are">Use the colnames() function and the n(col) function to find out what the column names are and how many columns there are</a></li>
+  <li><a href="#use-the-table-function-on-the-state-column-to-find-out-how-many-up-regulated-genes-there-are" id="toc-use-the-table-function-on-the-state-column-to-find-out-how-many-up-regulated-genes-there-are" class="nav-link" data-scroll-target="#use-the-table-function-on-the-state-column-to-find-out-how-many-up-regulated-genes-there-are">Use the table() function on the state column to find out how many ‘up’ regulated genes there are</a></li>
+  <li><a href="#what-fraction-of-total-genes-is-up-regulated" id="toc-what-fraction-of-total-genes-is-up-regulated" class="nav-link" data-scroll-target="#what-fraction-of-total-genes-is-up-regulated">What fraction of total genes is up-regulated?</a></li>
+  <li><a href="#plot-the-dataset" id="toc-plot-the-dataset" class="nav-link" data-scroll-target="#plot-the-dataset">Plot the dataset</a></li>
+  <li><a href="#add-color" id="toc-add-color" class="nav-link" data-scroll-target="#add-color">Add color</a></li>
+  <li><a href="#add-labels" id="toc-add-labels" class="nav-link" data-scroll-target="#add-labels">Add labels</a></li>
+  </ul>
+</nav>
+</div>
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -194,7 +216,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="add-labels-and-theme" class="level1">
 <h1>Add labels and theme</h1>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cars) <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">x=</span>speed, <span class="at">y=</span>dist) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Speed and Stopping Distance of Cars"</span>, <span class="at">x=</span><span class="st">"Speed (MPH)"</span>, <span class="at">y=</span><span class="st">"Stopping Distance (ft)"</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">"lm"</span>, <span class="at">se=</span><span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cars) <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">x=</span>speed, <span class="at">y=</span>dist) <span class="sc">+</span> </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Speed and Stopping Distance of Cars"</span>, </span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x=</span><span class="st">"Speed (MPH)"</span>, </span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">y=</span><span class="st">"Stopping Distance (ft)"</span>) <span class="sc">+</span> </span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">"lm"</span>, <span class="at">se=</span><span class="cn">FALSE</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
@@ -308,7 +335,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="add-labels" class="level1">
 <h1>Add labels</h1>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">scale_colour_manual</span>(<span class="at">values=</span><span class="fu">c</span>(<span class="st">"blue"</span>, <span class="st">"gray"</span>, <span class="st">"red"</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Gene Expression Changes Upon Drug Treatment"</span>, <span class="at">x=</span><span class="st">"Control(no drug)"</span>, <span class="at">y=</span><span class="st">"Drug Treatment"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">scale_colour_manual</span>(<span class="at">values=</span><span class="fu">c</span>(<span class="st">"blue"</span>, <span class="st">"gray"</span>, <span class="st">"red"</span>)) <span class="sc">+</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Gene Expression Changes Upon Drug Treatment"</span>,</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">x=</span><span class="st">"Control(no drug)"</span>, <span class="at">y=</span><span class="st">"Drug Treatment"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">

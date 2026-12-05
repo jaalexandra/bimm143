@@ -1,7 +1,8 @@
 ---
 title: "Class 05: Data Visualization with GGPLOT"
 author: "Josephine Alexandra (200322329)"
-format: pdf
+format: html
+toc: true
 ---
 
 # Install the package ggplot2
@@ -47,7 +48,12 @@ ggplot(cars) + aes(x=speed, y=dist) + geom_point() + geom_smooth(method="lm")
 # Add labels and theme
 
 ```{r}
-ggplot(cars) + aes(x=speed, y=dist) + geom_point() + labs(title="Speed and Stopping Distance of Cars", x="Speed (MPH)", y="Stopping Distance (ft)") + geom_smooth(method="lm", se=FALSE) + theme_bw()
+ggplot(cars) + aes(x=speed, y=dist) + 
+  geom_point() + 
+  labs(title="Speed and Stopping Distance of Cars", 
+       x="Speed (MPH)", 
+       y="Stopping Distance (ft)") + 
+  geom_smooth(method="lm", se=FALSE) + theme_bw()
 ```
 
 # Read in our drug expression data
