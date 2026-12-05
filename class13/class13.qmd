@@ -1,7 +1,8 @@
 ---
-title: "Class 13: Transcriptomics and the Analysis of RNA-Seq Data"
+title: "Class 12: Transcriptomics and the Analysis of RNA-Seq Data"
 author: "Josephine Alexandra (200322329)"
-format: pdf
+format: html
+toc: true
 ---
 
 # Bioconductor Setup
