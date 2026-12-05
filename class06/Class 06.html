@@ -8,7 +8,7 @@
 
 <meta name="author" content="Josephine Alexandra (200322329)">
 
-<title>Class 06 R Functions</title>
+<title>Class 06: R Functions</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,15 +80,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a></li>
+  <li><a href="#a-first-function" id="toc-a-first-function" class="nav-link" data-scroll-target="#a-first-function">A first function</a></li>
+  <li><a href="#lets-test-our-new-function" id="toc-lets-test-our-new-function" class="nav-link" data-scroll-target="#lets-test-our-new-function">Let’s test our new function</a></li>
+  <li><a href="#a-generate-dna-function" id="toc-a-generate-dna-function" class="nav-link" data-scroll-target="#a-generate-dna-function">A generate DNA function</a></li>
+  <li><a href="#a-new-generate-protein-function" id="toc-a-new-generate-protein-function" class="nav-link" data-scroll-target="#a-new-generate-protein-function">A new generate protein function</a></li>
+  <li><a href="#blastp-search-against-nr---are-our-peptides-unique-in-nature" id="toc-blastp-search-against-nr---are-our-peptides-unique-in-nature" class="nav-link" data-scroll-target="#blastp-search-against-nr---are-our-peptides-unique-in-nature">BLASTp search against nr - are our peptides “unique in nature”?</a></li>
+  </ul>
+</nav>
+</div>
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Class 06 R Functions</h1>
+<h1 class="title">Class 06: R Functions</h1>
 </div>
 
 
@@ -194,14 +207,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(<span class="at">x=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">size=</span><span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  9  4  6 10</code></pre>
+<pre><code>[1] 10  2  1  6</code></pre>
 </div>
 </div>
 <p>We can use this with “A” “C” “G” and “T” as input x to make random nucleotide sequences</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(<span class="at">x=</span><span class="fu">c</span>(<span class="st">"A"</span>,<span class="st">"C"</span>,<span class="st">"G"</span>,<span class="st">"T"</span>), <span class="at">size=</span><span class="dv">15</span>, <span class="at">replace=</span><span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1] "T" "G" "T" "G" "T" "G" "A" "C" "C" "C" "A" "A" "C" "C" "C"</code></pre>
+<pre><code> [1] "C" "C" "T" "C" "A" "C" "G" "A" "T" "A" "A" "T" "A" "G" "T"</code></pre>
 </div>
 </div>
 <p>Cool! We have a working snippet of code that does something useful! This can serve as the “body” of our first ‘generate_dna()’ function.</p>
@@ -211,7 +224,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_dna</span>(<span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "C" "G" "A" "T" "C" "T"</code></pre>
+<pre><code>[1] "G" "T" "A" "G" "T" "A"</code></pre>
 </div>
 </div>
 <blockquote class="blockquote">
@@ -250,15 +263,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_dna</span>(<span class="dv">6</span>, <span class="at">collapse =</span> F)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "C" "G" "G" "T" "T" "C"</code></pre>
+<pre><code>[1] "T" "G" "G" "A" "C" "C"</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_dna</span>(<span class="dv">6</span>, <span class="at">collapse =</span> T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "ATGGAC"</code></pre>
+<pre><code>[1] "CGCTAC"</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_dna</span>(<span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "T" "T" "A" "C" "C" "C"</code></pre>
+<pre><code>[1] "G" "A" "C" "A" "C" "G"</code></pre>
 </div>
 </div>
 <blockquote class="blockquote">
@@ -293,7 +306,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_dna</span>(<span class="dv">10</span>, <span class="at">fasta=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length10
-TCCTGTGTAC</code></pre>
+GTGAAGCCGA</code></pre>
 </div>
 </div>
 </section>
@@ -327,10 +340,10 @@ TCCTGTGTAC</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_protein</span>(<span class="dv">6</span>, <span class="at">fasta=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length6
-DCVYWS</code></pre>
+WTSGHF</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] "&gt;length6\nDCVYWS\n\n"</code></pre>
+<pre><code>[1] "&gt;length6\nWTSGHF\n\n"</code></pre>
 </div>
 </div>
 <blockquote class="blockquote">
@@ -340,42 +353,42 @@ DCVYWS</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">6</span>, <span class="at">fasta=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length6
-FVEIPL</code></pre>
+FSHPTA</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">7</span>, <span class="at">fasta=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length7
-IQFWFMH</code></pre>
+ALHAAQL</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">8</span>, <span class="at">fasta=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length8
-VWCEHCIS</code></pre>
+QNRMRLHP</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">9</span>, <span class="at">fasta=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length9
-QLNCVTLET</code></pre>
+HFMRHQARV</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">10</span>, <span class="at">fasta=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length10
-NDGRTMLNGF</code></pre>
+TRGECMGYQN</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">11</span>, <span class="at">fasta=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length11
-LQLWLYIWARC</code></pre>
+WHLLRIWPLWT</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">12</span>, <span class="at">fasta=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length12
-NQDRHTFYVFHP</code></pre>
+IILFGHDAWDQC</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">13</span>, <span class="at">fasta=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length13
-CNLDTFIGSNMIL</code></pre>
+LLGHMPGVLAQPD</code></pre>
 </div>
 </div>
 <p>We can do this with a ‘for()’ loop</p>
@@ -399,28 +412,28 @@ CNLDTFIGSNMIL</code></pre>
 <span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(len, <span class="at">fasta=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length6
-VICPTW
+PCVFTM
 
 &gt;length7
-CNFPWYR
+LTLQNLL
 
 &gt;length8
-CMMWLWGL
+VDFRYLLL
 
 &gt;length9
-LWTLFAIHM
+PHLIYRCPM
 
 &gt;length10
-SHCLYYPFQG
+YPVMPTLELA
 
 &gt;length11
-WCNFADSVTIQ
+LQNFTPFWSNE
 
 &gt;length12
-FLSSYPIRLELI
+SVLMLNINMLMN
 
 &gt;length13
-FVNDQGCVMYLAM</code></pre>
+CVGTCYMCLRDQI</code></pre>
 </div>
 </div>
 <p>We can do this with a ‘for()’ loop. A ‘for()’ loop iterates over each elemnt</p>
@@ -428,45 +441,45 @@ FVNDQGCVMYLAM</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="dv">3</span><span class="sc">:</span><span class="dv">13</span>, generate_protein, <span class="at">fasta=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&gt;length3
-EWY
+ESH
 
 &gt;length4
-MAEC
+DFGP
 
 &gt;length5
-LSDNN
+ICGYL
 
 &gt;length6
-NTALYP
+GWFRNC
 
 &gt;length7
-VWNEGDF
+RQVLFDL
 
 &gt;length8
-RFPCIYYR
+LAFLIEMC
 
 &gt;length9
-QSRMGLEAQ
+FGECQYYAE
 
 &gt;length10
-LITVWTINTD
+FISISDITPA
 
 &gt;length11
-THYRLNTGSYA
+NTVRTFHGSLL
 
 &gt;length12
-QPQHQEQPTLLM
+GFTHYADYQNEA
 
 &gt;length13
-TDMFRLRTIVVHV</code></pre>
+HLEVLNPIPYNWL</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1] "&gt;length3\nEWY\n\n"            "&gt;length4\nMAEC\n\n"          
- [3] "&gt;length5\nLSDNN\n\n"          "&gt;length6\nNTALYP\n\n"        
- [5] "&gt;length7\nVWNEGDF\n\n"        "&gt;length8\nRFPCIYYR\n\n"      
- [7] "&gt;length9\nQSRMGLEAQ\n\n"      "&gt;length10\nLITVWTINTD\n\n"   
- [9] "&gt;length11\nTHYRLNTGSYA\n\n"   "&gt;length12\nQPQHQEQPTLLM\n\n" 
-[11] "&gt;length13\nTDMFRLRTIVVHV\n\n"</code></pre>
+<pre><code> [1] "&gt;length3\nESH\n\n"            "&gt;length4\nDFGP\n\n"          
+ [3] "&gt;length5\nICGYL\n\n"          "&gt;length6\nGWFRNC\n\n"        
+ [5] "&gt;length7\nRQVLFDL\n\n"        "&gt;length8\nLAFLIEMC\n\n"      
+ [7] "&gt;length9\nFGECQYYAE\n\n"      "&gt;length10\nFISISDITPA\n\n"   
+ [9] "&gt;length11\nNTVRTFHGSLL\n\n"   "&gt;length12\nGFTHYADYQNEA\n\n" 
+[11] "&gt;length13\nHLEVLNPIPYNWL\n\n"</code></pre>
 </div>
 </div>
 </section>

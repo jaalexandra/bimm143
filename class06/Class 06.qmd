@@ -1,7 +1,8 @@
 ---
-title: "Class 06 R Functions"
+title: "Class 06: R Functions"
 author: "Josephine Alexandra (200322329)"
-format: html
+format: pdf
+toc: true
 ---
 
 ## Background
