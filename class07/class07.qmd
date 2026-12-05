@@ -1,7 +1,7 @@
 ---
 title: "Class 07: Hands on with Principal Component Analysis (PCA)"
 author: "Josephine Alexandra (200322329)"
-format: html
+format: gfm
 toc: true
 ---
 

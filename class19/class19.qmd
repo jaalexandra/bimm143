@@ -1,7 +1,7 @@
 ---
 title: "Class 19: Pertussis and the CMI-PB Project"
 author: "Josephine Alexandra (200322329)"
-format: html
+format: gfm
 toc: true
 ---
 

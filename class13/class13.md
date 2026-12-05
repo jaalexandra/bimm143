@@ -1,7 +1,16 @@
-# Class 14: Pathway Analysis from RNA-Seq Results
+# Class 13: Pathway Analysis from RNA-Seq Results
 Josephine Alexandra (200322329)
 
-## Section 1. Differential Expression Analysis
+- [Section 1. Differential Expression
+  Analysis](#section-1-differential-expression-analysis)
+  - [Running DESeq2](#running-deseq2)
+  - [Volcano Plot](#volcano-plot)
+  - [Adding Gene Annotation](#adding-gene-annotation)
+- [Section 2. Pathway Analysis](#section-2-pathway-analysis)
+- [Section 3. Gene Ontology (GO)](#section-3-gene-ontology-go)
+- [Section 4. Reactome Analysis](#section-4-reactome-analysis)
+
+# Section 1. Differential Expression Analysis
 
 ``` r
 library(DESeq2)
@@ -247,7 +256,7 @@ ggplot(res) + aes(log2FoldChange, -log(padj)) + geom_point()
     Warning: Removed 1237 rows containing missing values or values outside the scale range
     (`geom_point()`).
 
-![](class14_files/figure-commonmark/unnamed-chunk-11-1.png)
+![](class13_files/figure-commonmark/unnamed-chunk-11-1.png)
 
 > **Q4.** Improve this plot by completing the below code, which adds
 > color, axis labels, and cutoff lines:
@@ -275,7 +284,7 @@ ggplot(res) +
     Warning: Removed 1237 rows containing missing values or values outside the scale range
     (`geom_point()`).
 
-![](class14_files/figure-commonmark/unnamed-chunk-12-1.png)
+![](class13_files/figure-commonmark/unnamed-chunk-12-1.png)
 
 ## Adding Gene Annotation
 
@@ -507,7 +516,7 @@ pathview(gene.data=foldchanges, pathway.id="hsa04110")
 
     'select()' returned 1:1 mapping between keys and columns
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa04110.pathview.png
 
@@ -534,7 +543,7 @@ pathview(gene.data=foldchanges, pathway.id="hsa04110", kegg.native=FALSE)
     [1,] "9"  "300"
     [2,] "9"  "306"
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa04110.pathview.pdf
 
@@ -566,31 +575,31 @@ pathview(gene.data=foldchanges, pathway.id=keggresids, species="hsa")
 
     'select()' returned 1:1 mapping between keys and columns
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa04640.pathview.png
 
     'select()' returned 1:1 mapping between keys and columns
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa04630.pathview.png
 
     'select()' returned 1:1 mapping between keys and columns
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa00140.pathview.png
 
     'select()' returned 1:1 mapping between keys and columns
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa04142.pathview.png
 
     'select()' returned 1:1 mapping between keys and columns
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa04330.pathview.png
 
@@ -615,31 +624,31 @@ pathview(gene.data=foldchanges, pathway.id=keggresids.down, species="hsa")
 
     'select()' returned 1:1 mapping between keys and columns
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa04110.pathview.png
 
     'select()' returned 1:1 mapping between keys and columns
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa03030.pathview.png
 
     'select()' returned 1:1 mapping between keys and columns
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa03013.pathview.png
 
     'select()' returned 1:1 mapping between keys and columns
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa03440.pathview.png
 
     'select()' returned 1:1 mapping between keys and columns
 
-    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class14
+    Info: Working in directory /Users/angel/Desktop/BIMM 143/github/bimm143/class13
 
     Info: Writing image file hsa04114.pathview.png
 

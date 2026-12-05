@@ -1,7 +1,7 @@
 ---
 title: "Class 17: Genome Informatics"
 author: "Josephine Alexandra (200322329)"
-format: pdf
+format: gfm
 ---
 
 > **Q13.**  Read this file into R and determine the sample size for each genotype and their corresponding median expression levels for each of these genotypes.

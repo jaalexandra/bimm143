@@ -1,7 +1,7 @@
 ---
 title: "Class 08: Unsupervised Learning Analysis of Human Breast Cancer Cells"
 author: "Josephine Alexandra (200322329)"
-format: pdf
+format: gfm
 toc: true
 ---
 
