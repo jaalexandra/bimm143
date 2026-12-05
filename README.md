@@ -20,7 +20,7 @@ Class 09 - [Candy Mini-Project](class09/class09.md)
 
 Class 10 - [Structural Bioinformatics Part 1](class10/class10.md)
 
-Class 11 - [Structural Bioinformatics Part 2 (Focus on AlphaFold2)](class11/class11.md)
+Class 11 - [Structural Bioinformatics Part 2 (Focus on new AlphaFold2)](class11/class11.md)
 
 Class 12 - [Transcriptomics and the Analysis of RNA-Seq Data](class12/class12.md)
 
