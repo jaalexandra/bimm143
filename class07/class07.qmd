@@ -1,10 +1,17 @@
 ---
-title: "Class 07: Introduction to Machine Learning for Bioinformatics"
+title: "Class 07: Hands on with Principal Component Analysis (PCA)"
 author: "Josephine Alexandra (200322329)"
-format: pdf
+format: html
+toc: true
 ---
 
-## 1. PCA of UK food data
+# Overview
+
+> In this lab, we will perform a principal component analysis of several different data sets of increasing complexity and examine the results.
+
+# 1. PCA of UK food data
+
+## Data Import
 
 > First, we will import our data by reading the provided UK_foods.csv input file
 
@@ -26,6 +33,8 @@ ncol(x)
 # The dim() function returns the number of rows AND columns
 dim(x)
 ```
+
+## Checking Your Data
 
 > Second, we will check our imported data
 
@@ -67,6 +76,8 @@ head(x)
 > **Q2.** Which approach to solving the 'row-names problem' mentioned above do you prefer and why? Is one approach more robust than another under certain circumstances?
 
 > **Answer:** I prefer the second approach because it is faster and more robust than the first approach. If you run the first code (x \<- x\[,-1\]) more than once, you lose the first column every time the code is executed.
+
+## Spotting Major Differences and Trends
 
 > Generate a bar plot using base R
 
@@ -121,6 +132,8 @@ ggplot(x_long) + aes(x = Country, y = Consumption, fill = Food) +
 geom_col(position = "stack") + theme_bw()
 ```
 
+## Pairs Plots and Heatmaps
+
 > **Q5.** We can use the pairs() function to generate all pairwise plots for our countries. Can you make sense of the following code and resulting figure? What does it mean if a given point lies on the diagonal for a given plot?
 
 > **Answer:** In the first row, England is the y axis for all plots. Wales is the x axis for the second plot, Scotland for the third, and N. Ireland for the fourth. If a given point lies on the diagonal, it means that equal amounts of food is being consumed by people from both countries.
@@ -141,7 +154,7 @@ pheatmap(as.matrix(x))
 
 > **Answer:** England and Wales cluster closest together. This suggests that food consumption patterns in England, Wales, and Scotland are relatively similar to one another, with England and Wales having the most nearly identical dietary profile. It is difficult to tell specific differences between N. Ireland and the other countries because of the similar hues.
 
-> PCA to the rescue
+## PCA to the rescue
 
 ```{r}
 # The prcomp() function performs Principal Component Analysis (PCA) on a given
@@ -205,6 +218,8 @@ xlab("Principal Component") + ylab("Percent Variation") + theme_bw() +
 theme(axis.text.x=element_text(angle=0))
 ```
 
+## Digging Deeper (Variable Loadings)
+
 > We can also consider the influence of each of the original variables upon the principal components (typically known as loading scores).
 
 ```{r}
@@ -231,7 +246,7 @@ geom_col(fill="steelblue") + xlab("PC2 Loading Score") + ylab("") +
 theme_bw() + theme(axis.text.y=element_text(size=9))
 ```
 
-## 2. PCA of RNA-seq data
+# 2. PCA of RNA-seq data
 
 > First, we will import our data by reading the provided expression.csv input file
 
@@ -322,7 +337,9 @@ scale_color_identity() + xlab(paste0("PC1 (", pca.var.per[1], "%)")) +
 ylab(paste0("PC2 (", pca.var.per[2], "%)")) + theme_bw()
 ```
 
-> Gene loadings: let’s find the top 10 measurements (genes) that contribute most to pc1 in either direction (+ or -).
+## Gene Loadings
+
+> Let’s find the top 10 measurements (genes) that contribute most to pc1 in either direction (+ or -).
 
 ```{r}
 loading_scores <- pca$rotation[,1]
