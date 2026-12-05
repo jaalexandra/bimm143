@@ -2,9 +2,16 @@
 title: "Class 08: Unsupervised Learning Analysis of Human Breast Cancer Cells"
 author: "Josephine Alexandra (200322329)"
 format: pdf
+toc: true
 ---
 
-# Preparing the data
+# 1. Overview
+
+> The goal of this mini-project is for you to explore a complete analysis using the unsupervised learning techniques covered in class. You’ll extend what you’ve learned by combining PCA as a preprocessing step to clustering using data that consist of measurements of cell nuclei of human breast masses. This expands on our UK food and RNA-Seq analysis from class 07.
+
+# 2. Exploratory Data Analysis
+
+## Preparing the data
 
 > First, we download and import (via the read.csv() function) our data into RStudio.
 
@@ -41,7 +48,7 @@ wisc.data <- wisc.df[,-1]
 diagnosis <- factor(wisc.df[,1])
 ```
 
-# Exploratory data analysis
+## Exploratory data analysis
 
 > **Q1.** How many observations are in this dataset?
 
@@ -68,7 +75,7 @@ length(malignant)
 
 > **Answer:** There are 212 malignant observations.
 
-> **Q3.** How many variables/features in the data are suffixed with _mean?
+> **Q3.** How many variables/features in the data are suffixed with \_mean?
 
 ```{r}
 # First, we find the columns that contain "_mean" in their names and their indices
@@ -77,10 +84,11 @@ var.mean <- grep("_mean", colnames(wisc.data))
 length(var.mean)
 ```
 
-> **Answer:** There are 10 variables suffixed with _mean.
+> **Answer:** There are 10 variables suffixed with \_mean.
 
-## 3. Principal Component Analysis
-# Performing PCA
+# 3. Principal Component Analysis
+
+## Performing PCA
 
 > Before performing PCA, we check the mean and standard deviation of the features of the data frame to determine if the data should be scaled.
 
@@ -114,7 +122,7 @@ summary(wisc.pr)
 
 > **Answer:** 7 principal components are required to describe at least 90% of the original variance in the data.
 
-# Interpreting PCA results
+## Interpreting PCA results
 
 > Create a biplot of the wisc.pr using the biplot() function.
 
@@ -144,9 +152,9 @@ ggplot(wisc.pr$x) + aes(PC1, PC3, col=diagnosis) + geom_point()
 
 > **Answer:** I notice that both plots show a separation between the results for benign and malignant samples. Malignant samples are more spread out than benign samples, which suggests that they have more variation.
 
-# Variance explained
+## Variance explained
 
-> Calculate the variance of each principal component by squaring the sdev component of wisc.pr (i.e., wisc.pr%sdev^2). Save the result as an object called pr.var.
+> Calculate the variance of each principal component by squaring the sdev component of wisc.pr (i.e., wisc.pr%sdev\^2). Save the result as an object called pr.var.
 
 ```{r}
 # Calculate the variance of each component
@@ -174,7 +182,7 @@ axes = FALSE)
 axis(2, at=pve, labels=round(pve,2)*100 )
 ```
 
-> **OPTIONAL:** There are quite a few CRAN packages that are helpful for PCA. This includes the factoextra package. Feel free to explore this package. For example: 
+> **OPTIONAL:** There are quite a few CRAN packages that are helpful for PCA. This includes the factoextra package. Feel free to explore this package. For example:
 
 ```{r}
 ## ggplot based graph
@@ -183,9 +191,9 @@ library(factoextra)
 fviz_eig(wisc.pr, addlabels = TRUE)
 ```
 
-# Communicating PCA results
+## Communicating PCA results
 
-> **Q9.** For the first principal component, what is the component of the loading vector (i.e. wisc.pr$rotation[,1]) for the feature concave.points_mean? This tells us how much this original feature contributes to the first PC. Are there any features with larger contributions than this one?
+> **Q9.** For the first principal component, what is the component of the loading vector (i.e. wisc.pr\$rotation\[,1\]) for the feature concave.points_mean? This tells us how much this original feature contributes to the first PC. Are there any features with larger contributions than this one?
 
 ```{r}
 # Extract the variable loadings for PC1 from wisc.pr
@@ -194,7 +202,7 @@ wisc.pr$rotation[,1]
 
 > **Answer:** The value of the component of the loading vector for PC1 for concave.points_mean is -0.26085376. There are no features with larger contributions than this one.
 
-## 4. Hierarchical clustering
+# 4. Hierarchical clustering
 
 > First scale the wisc.data and assign the result to data.scaled.
 
@@ -220,7 +228,7 @@ data.dist <- dist(data.scaled)
 wisc.hclust <- hclust(data.dist, method="complete")
 ```
 
-# Results of hierarchical clustering
+## Results of hierarchical clustering
 
 > **Q10.** Using the plot() and abline() functions, what is the height at which the clustering model has 4 clusters?
 
@@ -232,7 +240,7 @@ abline(h=19, col="red", lty=2)
 
 > **Answer:** The height at which the clustering model has 4 clusters is 20.
 
-# Selecting number of clusters
+## Selecting number of clusters
 
 > Use cutree() to cut the tree so that it has 4 clusters. Assign the output to the variable wisc.hclust.clusters.
 
@@ -249,7 +257,7 @@ wisc.hclust.clusters <- cutree(wisc.hclust, k=4)
 table(wisc.hclust.clusters, diagnosis)
 ```
 
-# Using different methods
+## Using different methods
 
 > **Q12.** Which method gives your favorite results for the same data.dist dataset? Explain your reasoning.
 
@@ -269,8 +277,9 @@ plot(wisc.hclust.ward.d2)
 
 > **Answer:** I like ward.D2 because it minimizes the variance within clusters at each merge step and clearly separates the diagnoses.
 
-## 5. Combining methods
-# Clustering on PCA results
+# 5. Combining methods
+
+## Clustering on PCA results
 
 > Using the minimum number of principal components required to describe at least 90% of the variability in the data, create a hierarchical clustering model with the linkage method="ward.D2" Assign the results to wisc.pr.hclust.
 
@@ -287,6 +296,7 @@ table(grps)
 ```{r}
 table(grps, diagnosis)
 ```
+
 ```{r}
 ggplot(wisc.pr$x) +
   aes(PC1, PC2) +
@@ -322,9 +332,10 @@ table(wisc.pr.hclust.clusters, diagnosis)
 ```{r}
 table(wisc.hclust.clusters, diagnosis)
 ```
+
 > **Answer:** The hierarchical clustering model without PCA performs worse at separating the diagnoses. For example, clusters 2 and 4 contain very small numbers of samples, showing that without PCA, the clustering creates small outliers rather than two distinct diagnoses.
 
-## 7. Prediction
+# 7. Prediction
 
 > We will use the predict() function that will take our PCA model from before and new cancer cell data and project that data onto our PCA space.
 
