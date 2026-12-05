@@ -80,10 +80,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">1. Overview</a></li>
+  <li><a href="#custom-analysis-of-resulting-models" id="toc-custom-analysis-of-resulting-models" class="nav-link" data-scroll-target="#custom-analysis-of-resulting-models">2. Custom Analysis of Resulting Models</a>
+  <ul class="collapse">
+  <li><a href="#predicted-alignment-error-for-domains" id="toc-predicted-alignment-error-for-domains" class="nav-link" data-scroll-target="#predicted-alignment-error-for-domains">Predicted Alignment Error for Domains</a></li>
+  <li><a href="#residue-conservation-from-alignment-file" id="toc-residue-conservation-from-alignment-file" class="nav-link" data-scroll-target="#residue-conservation-from-alignment-file">Residue Conservation from Alignment File</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -111,6 +124,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<section id="overview" class="level1">
+<h1>1. Overview</h1>
+<blockquote class="blockquote">
+<p>In this lab, we will use AlphaFold to predict protein structure from sequence.</p>
+</blockquote>
+</section>
+<section id="custom-analysis-of-resulting-models" class="level1">
+<h1>2. Custom Analysis of Resulting Models</h1>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>results_dir <span class="ot">&lt;-</span> <span class="st">"hivprdimer_23119/"</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -423,8 +444,8 @@ Alignment dimensions:
 </div>
 </div>
 </div>
-<section id="predicted-alignment-error-for-domains" class="level1">
-<h1>Predicted Alignment Error for Domains</h1>
+<section id="predicted-alignment-error-for-domains" class="level2">
+<h2 class="anchored" data-anchor-id="predicted-alignment-error-for-domains">Predicted Alignment Error for Domains</h2>
 <blockquote class="blockquote">
 <p>Independent of the 3D structure, AlphaFold produces an output called Predicted Aligned Error (PAE). This is detailed in the JSON format result files, one for each model structure.</p>
 </blockquote>
@@ -523,8 +544,8 @@ Alignment dimensions:
 </div>
 </div>
 </section>
-<section id="residue-conservation-from-alignment-file" class="level1">
-<h1>Residue Conservation from Alignment File</h1>
+<section id="residue-conservation-from-alignment-file" class="level2">
+<h2 class="anchored" data-anchor-id="residue-conservation-from-alignment-file">Residue Conservation from Alignment File</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>aln_file <span class="ot">&lt;-</span> <span class="fu">list.files</span>(<span class="at">path=</span>results_dir,</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>                       <span class="at">pattern=</span><span class="st">".a3m$"</span>,</span>
@@ -592,6 +613,7 @@ Alignment dimensions:
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>occ <span class="ot">&lt;-</span> <span class="fu">vec2resno</span>(<span class="fu">c</span>(sim[<span class="dv">1</span><span class="sc">:</span><span class="dv">99</span>], sim[<span class="dv">1</span><span class="sc">:</span><span class="dv">99</span>]), m1.pdb<span class="sc">$</span>atom<span class="sc">$</span>resno)</span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="fu">write.pdb</span>(m1.pdb, <span class="at">o=</span>occ, <span class="at">file=</span><span class="st">"m1_conserv.pdb"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
 </section>
 
 </main>

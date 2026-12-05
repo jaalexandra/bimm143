@@ -2,9 +2,14 @@
 title: "Class 11: Protein Structure Prediction with AlphaFold"
 author: "Josephine Alexandra (200322329)"
 format: pdf
+toc: true
 ---
 
-# Custom Analysis of Resulting Models
+# 1. Overview
+
+> In this lab, we will use AlphaFold to predict protein structure from sequence.
+
+# 2. Custom Analysis of Resulting Models
 
 ```{r}
 results_dir <- "hivprdimer_23119/" 
@@ -93,7 +98,7 @@ plotb3(rf, sse=pdb)
 abline(v=100, col="gray", ylab="RMSF")
 ```
 
-# Predicted Alignment Error for Domains
+## Predicted Alignment Error for Domains
 
 > Independent of the 3D structure, AlphaFold produces an output called Predicted Aligned Error (PAE). This is detailed in the JSON format result files, one for each model structure.
 
@@ -155,7 +160,8 @@ plot.dmat(pae1$pae,
           grid.col = "black",
           zlim=c(0,30))
 ```
-# Residue Conservation from Alignment File
+
+## Residue Conservation from Alignment File
 
 ```{r}
 aln_file <- list.files(path=results_dir,
