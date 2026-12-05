@@ -1,9 +1,9 @@
 # bimm143
 This repository is for my UCSD bioinformatics class.
 
-- [Class 04](class04/class04.md)
-- [Class 05](class05/class05.md)
-- [Class 06](class06/class06.md)
+- [Class 04](class04/class04.html)
+- [Class 05](class05/class05.html)
+- [Class 06](class06/class06.html)
 - [Class 07](class07/class07.md)
 - [Class 08](class08/class08.md)
 - [Class 09](class09/class09.md)
