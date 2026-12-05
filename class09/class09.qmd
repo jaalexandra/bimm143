@@ -2,9 +2,14 @@
 title: "Class 09: Candy Mini-Project"
 author: "Josephine Alexandra (200322329)"
 format: pdf
+toc: true
 ---
 
-# Importing candy data
+# 1 Background
+
+> In this mini-project, you will explore FiveThirtyEight’s Halloween Candy dataset. FiveThirtyEight, sometimes rendered as just 538, is an American website that focuses mostly on opinion poll analysis, politics, economics, and sports blogging. They recently ran a rather large poll to determine which candy their readers like best.
+
+# 2 Importing candy data
 
 ```{r}
 candy_file <- "candy-data.csv"
@@ -13,7 +18,7 @@ candy = read.csv(candy_file, row.names=1)
 head(candy)
 ```
 
-# 2.1 What is in the dataset?
+## 2.1 What Is in the Dataset?
 
 > **Q1.** How many different candy types are in this dataset?
 
@@ -34,7 +39,7 @@ sum(candy$fruity)
 
 > **Answer:** There are 38 fruit candy types.
 
-# 2.2 What is your favorite candy?
+## 2.2 What Is Your Favorite Candy?
 
 > We can find the winpercent value for Twix by using its name to access the corresponding row of the dataset.
 
@@ -92,7 +97,7 @@ skim(candy)
 
 > **Answer:** A zero represents that the candy does not contain chocolate, while a one represents that the candy does contain chocolate.
 
-# 3 Exploratory analysis
+# 3 Exploratory Analysis
 
 > **Q8.** Plot a histogram of winpercent values using both base R and ggplot2.
 
@@ -195,7 +200,7 @@ ggplot(candy) +
   geom_col()
 ```
 
-# 4.0.1 Time to add some useful color
+## 4.0.1 Time to Add Some Useful Color
 
 > Let’s setup a color vector (that signifies candy type) that we can then use for some future plots.
 
@@ -223,7 +228,7 @@ ggplot(candy) +
 
 > **Answer:** Starburst is the best ranked fruity candy.
 
-# 5 Taking a look at pricepercent
+# 5 Taking a Look at Pricepercent
 
 > Make a plot of winpercent vs pricepercent
 
@@ -245,7 +250,7 @@ ggplot(candy) +
 
 > **Answer:** Nik L Nip, Nestle Smarties, Ring Pop, Hershey's Krackel, and Hershey's Milk Chocolate are the most expensive candy. Of these 5, Nik L Nip is the least popular.  
 
-# 6 Exploring the correlation structure
+# 6 Exploring the Correlation Structure
 
 > The code below calculates the pairwise correlation between all variables and views the results with the corrplort package to plot a correlation matrix.
 
