@@ -1,7 +1,7 @@
 ---
 title: "Class 19: Pertussis and the CMI-PB Project"
 author: "Josephine Alexandra (200322329)"
-format: gfm
+format: html
 toc: true
 ---
 
@@ -199,6 +199,7 @@ dim(abdata)
 
 ```{r}
 table(abdata$isotype)
+table(abdata$dataset)
 ```
 
 > **Answer:** There are 6698 specimens for the IgE isotype, 5389 for IgG, 10117 for IgG1, 10124 for IgG2, 10124 for IgG3, and 10124 for IgG4. Running table(abdata\$dataset) shows that the most recent dataset (2023_dataset) has fewer rows than the earlier datasets (such as 2020_dataset and 2021_dataset), likely because sample collection and processing and data uploads for the recent dataset were still ongoing or included fewer subjects at the time the data was recorded.

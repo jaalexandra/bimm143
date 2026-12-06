@@ -173,13 +173,13 @@ table(subject$race, subject$biological_sex)
       White                                         48   32
 
 > **Answer:** As shown above, there are 0 female American Indians/Alaska
-> Natives and 1 American Indian/Alaska Native; 32 female Asians and 12
-> male Asians; 2 female African Americans and 3 male African Americans;
-> 15 females of more than one race and 4 males of more than one race; 1
-> female Native Hawaiian or Other Pacific Islander and 1 male female
-> Native Hawaiian or Other Pacific Islander; 14 female unknowns or
-> non-reports and 7 male unknowns or non-reports; 48 female Whites and
-> 32 male Whites.
+> Natives and 1 male American Indian/Alaska Native; 32 female Asians and
+> 12 male Asians; 2 female African Americans and 3 male African
+> Americans; 15 females of more than one race and 4 males of more than
+> one race; 1 female Native Hawaiian or Other Pacific Islander and 1
+> male female Native Hawaiian or Other Pacific Islander; 14 female
+> unknowns or non-reports and 7 male unknowns or non-reports; 48 female
+> Whites and 32 male Whites.
 
 ## Side-Note: Working with Dates
 
@@ -400,6 +400,13 @@ table(abdata$isotype)
 
       IgE   IgG  IgG1  IgG2  IgG3  IgG4 
      6698  5389 10117 10124 10124 10124 
+
+``` r
+table(abdata$dataset)
+```
+
+    2020_dataset 2021_dataset 2022_dataset 2023_dataset 
+           31520         8085         7301         5670 
 
 > **Answer:** There are 6698 specimens for the IgE isotype, 5389 for
 > IgG, 10117 for IgG1, 10124 for IgG2, 10124 for IgG3, and 10124 for
