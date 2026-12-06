@@ -97,7 +97,11 @@ ggplot(cdc) +
 > again after about a 10-15 year lag, leading to major outbreaks
 > (reaching nearly 50,000 cases around 2012) even with booster shots
 > introduced in 2005. A likely explanation for this resurgence is waning
-> immunity as well as vaccination hesitancy.
+> immunity—protection from the newer aP vaccine fades faster over time
+> compared to the older wP vaccine, leaving adolescents and adults
+> susceptible again. Another explanation is vaccination hesitancy—lower
+> vaccination rates in certain communities reduce immunity and allow
+> outbreaks to spread more easily.
 
 # 3. Exploring CMI-PB Data
 

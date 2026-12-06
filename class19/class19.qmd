@@ -63,7 +63,7 @@ ggplot(cdc) +
 
 > **Q3.** Describe in your own words what happened after the introduction of the aP vaccine? Do you have a possible explanation for the observed trend?
 
-> **Answer:** After the switch from the wP to the aP vaccine in 1992, pertussis cases—which had been kept near zero for decades—began rising again after about a 10-15 year lag, leading to major outbreaks (reaching nearly 50,000 cases around 2012) even with booster shots introduced in 2005. A likely explanation for this resurgence is waning immunity as well as vaccination hesitancy.
+> **Answer:** After the switch from the wP to the aP vaccine in 1992, pertussis cases—which had been kept near zero for decades—began rising again after about a 10-15 year lag, leading to major outbreaks (reaching nearly 50,000 cases around 2012) even with booster shots introduced in 2005. A likely explanation for this resurgence is waning immunity—protection from the newer aP vaccine fades faster over time compared to the older wP vaccine, leaving adolescents and adults susceptible again. Another explanation is vaccination hesitancy—lower vaccination rates in certain communities reduce immunity and allow outbreaks to spread more easily.
 
 # 3. Exploring CMI-PB Data
 
@@ -106,7 +106,7 @@ table(subject$biological_sex)
 table(subject$race, subject$biological_sex)
 ```
 
-> **Answer:** As shown above, there are 0 female American Indians/Alaska Natives and 1 American Indian/Alaska Native; 32 female Asians and 12 male Asians; 2 female African Americans and 3 male African Americans; 15 females of more than one race and 4 males of more than one race; 1 female Native Hawaiian or Other Pacific Islander and 1 male female Native Hawaiian or Other Pacific Islander; 14 female unknowns or non-reports and 7 male unknowns or non-reports; 48 female Whites and 32 male Whites.
+> **Answer:** As shown above, there are 0 female American Indians/Alaska Natives and 1 male American Indian/Alaska Native; 32 female Asians and 12 male Asians; 2 female African Americans and 3 male African Americans; 15 females of more than one race and 4 males of more than one race; 1 female Native Hawaiian or Other Pacific Islander and 1 male female Native Hawaiian or Other Pacific Islander; 14 female unknowns or non-reports and 7 male unknowns or non-reports; 48 female Whites and 32 male Whites.
 
 ## Side-Note: Working with Dates
 
