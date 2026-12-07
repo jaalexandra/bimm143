@@ -1,5 +1,5 @@
 # Bioinformatics Class
-This is my repository for my Bioinformatics class from UC San Diego in F26.
+This is my repository for my [Bioinformatics class](https://bioboot.github.io/bimm143_F26/) from UC San Diego in F26.
 
 ## Index of Material
 *Introductory Material: Working With R*
