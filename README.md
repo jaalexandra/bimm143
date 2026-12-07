@@ -28,6 +28,6 @@ Class 13 - [RNA-Seq Analysis Mini-Project](https://github.com/jaalexandra/bimm14
 
 Class 15 - [Essential UNIX for Bioinformatics](https://github.com/jaalexandra/bimm143/blob/main/class15/class15.md)
 
-Class 17 - [Genome Informatics]([class17/class17.md)](https://github.com/jaalexandra/bimm143/blob/main/class17/class17.md)
+Class 17 - [Genome Informatics](https://github.com/jaalexandra/bimm143/blob/main/class17/class17.md)
 
 Class 19 - [Mini Project: Investigating Pertussis Resurgence](https://github.com/jaalexandra/bimm143/blob/main/class19/class19.md)
