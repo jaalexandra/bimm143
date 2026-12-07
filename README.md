@@ -8,7 +8,7 @@ Class 04 - [Bioinformatics Data Analysis With R](class04/class04.html)
 
 Class 05 - [Data Exploration and Visualization in R](class05/class05.md)
 
-Class 06 - [R functions and R packages from CRAN and BioConductor](class06/class06.md)
+Class 06 - [R functions and R packages from CRAN and BioConductor](class06/class 06.md)
 
 *Using R and Other Tools for Bioinformatics Analysis*
 
