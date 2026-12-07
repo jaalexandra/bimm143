@@ -6,9 +6,9 @@ This is my repository for my Bioinformatics class from UC San Diego in F26.
 
 Class 04 - [Bioinformatics Data Analysis With R](class04/class04.html)
 
-Class 05 - [Data Exploration and Visualization in R](class05/class05.html)
+Class 05 - [Data Exploration and Visualization in R](class05/class05.md)
 
-Class 06 - [R functions and R packages from CRAN and BioConductor](class06/class06.html)
+Class 06 - [R functions and R packages from CRAN and BioConductor](class06/class06.md)
 
 *Using R and Other Tools for Bioinformatics Analysis*
 
